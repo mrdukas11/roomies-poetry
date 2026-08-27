@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roomies Book Club — Poetry Anthology</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            background: linear-gradient(135deg, #f5f1e8 0%, #ede8df 100%);
+            color: #2c2c2c;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 2px solid #8b7355;
+            padding-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 3.5em;
+            color: #3d2817;
+            margin-bottom: 10px;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            color: #6b5d50;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .curator {
+            font-size: 1em;
+            color: #8b7355;
+            margin-top: 20px;
+        }
+        
+        .instructions {
+            background: rgba(139, 115, 85, 0.05);
+            padding: 20px 30px;
+            border-left: 4px solid #8b7355;
+            margin-bottom: 30px;
+            color: #4a4a4a;
+            font-size: 0.95em;
+            line-height: 1.7;
+            border-radius: 4px;
+        }
+        
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+            background: rgba(139, 115, 85, 0.08);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(139, 115, 85, 0.2);
+        }
+        
+        .nav-tab {
+            padding: 20px 15px;
+            background: white;
+            border: 2px solid #d4c5b9;
+            color: #3d2817;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            font-family: 'Georgia', serif;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-height: 140px;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .nav-tab img {
+            width: 70px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 2px;
+            border: 1px solid #d4c5b9;
+        }
+        
+        .nav-tab-text {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            text-align: center;
+            font-size: 1em;
+        }
+        
+        .nav-tab-author {
+            font-family: 'Garamond', 'Georgia', serif;
+            font-size: 1em;
+            color: #8b7355;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+        
+        .nav-tab-year {
+            font-family: 'Georgia', serif;
+            font-size: 0.85em;
+            color: #a08b75;
+            font-weight: normal;
+            margin-top: 3px;
+            border-top: 1px solid #d4c5b9;
+            padding-top: 4px;
+        }
+        
+        .nav-tab:hover {
+            background: #f5f1e8;
+            border-color: #8b7355;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(61, 40, 23, 0.15);
+        }
+        
+        .nav-tab:hover .nav-tab-author {
+            color: #3d2817;
+        }
+        
+        .nav-tab:hover .nav-tab-poem {
+            color: #8b7355;
+            font-weight: 600;
+        }
+        
+        .nav-tab.active {
+            background: #f0e6d8;
+            border-color: #8b7355;
+            box-shadow: 0 4px 12px rgba(61, 40, 23, 0.2);
+        }
+        
+        .nav-tab.active .nav-tab-author {
+            color: #3d2817;
+        }
+        
+        .nav-tab.active .nav-tab-poem {
+            color: #8b7355;
+            font-weight: 600;
+        }
+        
+        .content {
+            background: white;
+            padding: 60px;
+            border: 1px solid #d4c5b9;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(61, 40, 23, 0.08);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .landing-page {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .landing-page h2 {
+            font-size: 2.5em;
+            color: #3d2817;
+            margin-bottom: 30px;
+            font-weight: normal;
+        }
+        
+        .landing-page p {
+            font-size: 1.1em;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+            line-height: 2;
+        }
+        
+        .poet-header {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+            align-items: start;
+        }
+        
+        .poet-photo {
+            width: 200px;
+            height: 280px;
+            background: linear-gradient(135deg, #e8ddd0 0%, #d4c5b9 100%);
+            border: 2px solid #8b7355;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b7355;
+            font-size: 0.9em;
+            text-align: center;
+            padding: 20px;
+            border-radius: 4px;
+        }
+        
+        .poet-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+        
+        .poet-info h2 {
+            font-size: 2.2em;
+            color: #3d2817;
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+        
+        .poet-dates {
+            font-style: italic;
+            color: #8b7355;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #d4c5b9;
+            padding-bottom: 15px;
+        }
+        
+        .poet-bio {
+            color: #4a4a4a;
+            margin-bottom: 20px;
+            line-height: 1.9;
+        }
+        
+        .poem-section {
+            margin: 50px 0;
+            padding: 30px;
+            background: #faf8f3;
+            border-left: 4px solid #8b7355;
+        }
+        
+        .poem-section h3 {
+            font-size: 1.4em;
+            color: #3d2817;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+        
+        .poem-text {
+            white-space: pre-wrap;
+            font-family: 'Georgia', serif;
+            color: #3d2817;
+            line-height: 1.8;
+            font-size: 1em;
+            margin-bottom: 20px;
+        }
+        
+        .glossary-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: #faf8f3;
+            border-left: 4px solid #8b7355;
+        }
+        
+        .glossary-section h3 {
+            font-size: 1.4em;
+            color: #3d2817;
+            margin-bottom: 25px;
+            font-weight: normal;
+        }
+        
+        .glossary-word {
+            font-weight: bold;
+            color: #3d2817;
+            font-size: 1.05em;
+            margin-bottom: 5px;
+        }
+        
+        .glossary-definition {
+            color: #4a4a4a;
+            margin-left: 20px;
+            line-height: 1.7;
+        }
+        
+        .links-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: #faf8f3;
+            border-left: 4px solid #8b7355;
+        }
+        
+        .links-section h3 {
+            font-size: 1.4em;
+            color: #3d2817;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+        
+        .links-section ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+        
+        .links-section li {
+            margin-bottom: 15px;
+        }
+        
+        .links-section a {
+            color: #8b7355;
+            text-decoration: none;
+            font-size: 1.05em;
+            border-bottom: 1px dotted #8b7355;
+            transition: color 0.3s ease;
+        }
+        
+        .links-section a:hover {
+            color: #3d2817;
+            border-bottom: 1px solid #3d2817;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #e8ddd0 0%, #d4c5b9 100%);
+            border: 2px dashed #8b7355;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b7355;
+            font-size: 1em;
+            text-align: center;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+        
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        @media (max-width: 768px) {
+            .poet-header {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            body {
+                font-size: 16px;
+            }
+            
+            .content {
+                padding: 30px;
+            }
+            
+            .nav-tabs {
+                gap: 8px;
+                grid-template-columns: repeat(3, 1fr);
+                padding: 20px;
+            }
+            
+            .nav-tab {
+                padding: 12px 8px;
+                min-height: 120px;
+                flex: 0 0 auto;
+            }
+            
+            .nav-tab img,
+            .nav-tab > div:first-child {
+                width: 55px;
+                height: 70px;
+            }
+            
+            .nav-tab-text {
+                font-size: 0.9em;
+            }
+            
+            .nav-tab-poem {
+                font-size: 0.95em;
+            }
+            
+            .instructions {
+                font-size: 1em;
+                padding: 15px 20px;
+            }
+            
+            .poem-text {
+                font-size: 1.1em;
+            }
+            
+            .glossary-word {
+                font-size: 1.15em;
+            }
+            
+            .glossary-definition {
+                font-size: 1em;
+            }
+            
+            .links-section a {
+                font-size: 1.05em;
+            }
+        }
+        
+        /* Lightbox Modal */
+        .image-gallery {
+            margin: 24px 0;
+            text-align: center;
+        }
+        
+        .image-gallery .thumbnail {
+            cursor: pointer;
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(61, 40, 23, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            max-width: 350px;
+            display: inline-block;
+        }
+        
+        .image-gallery .thumbnail:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(61, 40, 23, 0.2);
+        }
+        
+        .image-gallery .caption {
+            font-size: 13px;
+            color: #8b7355;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            position: relative;
+            width: 90vw;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .modal-content img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .modal-close:hover {
+            color: #d4c5b9;
+        }
+        
+        /* Poem Annotations - Click to Reveal */
+        .poem-line {
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        
+        .poem-line:hover {
+            opacity: 0.8;
+        }
+        
+        .poem-line-text {
+            font-family: Georgia, serif;
+            font-size: 1.1em;
+            color: #3d2817;
+            line-height: 1.6;
+        }
+        
+        .annotation {
+            display: none;
+            margin-top: 8px;
+            padding: 12px 15px;
+            background-color: #faf8f3;
+            border-left: 3px solid #a89a8a;
+            font-family: Georgia, serif;
+            font-size: 0.95em;
+            font-style: italic;
+            color: #8b7355;
+            line-height: 1.5;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .annotation.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .annotation-indicator {
+            font-size: 0.75em;
+            color: #a89a8a;
+            margin-left: 5px;
+            font-style: normal;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Poetry Anthology</h1>
+            <p class="subtitle">Selections curated for Roomies Book Club</p>
+            <p class="curator">Suggested by Morgan Reed</p>
+        </header>
+        
+        <div class="instructions">
+            <strong>How to explore:</strong> Click on a poet's name and image below to view their biography, the full poem text, glossary terms, and links. Scroll down to read through all sections. Start with the landing page for an introduction.
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('landing')">
+                <div style="width: 50px; height: 65px; background: linear-gradient(135deg, #e8ddd0 0%, #d4c5b9 100%); border-radius: 2px; border: 1px solid #d4c5b9; display: flex; align-items: center; justify-content: center; color: #8b7355; font-size: 0.7em; text-align: center; padding: 5px;">Home</div>
+                <div class="nav-tab-text">
+                    <div class="nav-tab-poem">Anthology</div>
+                </div>
+            </button>
+            <button class="nav-tab" onclick="showTab('stevens-aotj')">
+                <img src="images/stevens-wallace.JPG" alt="Wallace Stevens" style="width: 70px; height: 90px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9;">
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">Wallace Stevens</div>
+                    <div class="nav-tab-poem">Anecdote of the Jar</div>
+                    <div class="nav-tab-year">1923</div>
+                </div>
+            </button>
+            <button class="nav-tab" onclick="showTab('stevens-ice')">
+                <img src="images/stevens-wallace.JPG" alt="Wallace Stevens" style="width: 70px; height: 90px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9;">
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">Wallace Stevens</div>
+                    <div class="nav-tab-poem">Emperor of Ice-Cream</div>
+                    <div class="nav-tab-year">1923</div>
+                </div>
+            </button>
+            <button class="nav-tab" onclick="showTab('auden-beaux')">
+                <img src="images/auden-wh.JPG" alt="W.H. Auden" style="width: 70px; height: 90px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9;">
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">W.H. Auden</div>
+                    <div class="nav-tab-poem">Musée des Beaux Arts</div>
+                    <div class="nav-tab-year">1938</div>
+                </div>
+            </button>
+            <button class="nav-tab" onclick="showTab('auden-rome')">
+                <img src="images/auden-wh.JPG" alt="W.H. Auden" style="width: 70px; height: 90px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9;">
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">W.H. Auden</div>
+                    <div class="nav-tab-poem">The Fall of Rome</div>
+                    <div class="nav-tab-year">1947</div>
+                </div>
+            </button>
+            <button class="nav-tab" onclick="showTab('plath-mirror')">
+                <img src="images/plath-sylvia.JPG" alt="Sylvia Plath" style="width: 70px; height: 90px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9;">
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">Sylvia Plath</div>
+                    <div class="nav-tab-poem">Mirror</div>
+                    <div class="nav-tab-year">1961</div>
+                </div>
+            </button>
+            <button class="nav-tab" onclick="showTab('stallings-proverb')">
+                <img src="images/stallings-ae.JPG" alt="A.E. Stallings" style="width: 70px; height: 90px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9;">
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">A.E. Stallings</div>
+                    <div class="nav-tab-poem">After a Greek Proverb</div>
+                    <div class="nav-tab-year">2002</div>
+                </div>
+            </button>
+            <button class="nav-tab" onclick="showTab('szymborska-end')">
+                <img src="images/szymborska-wislawa.JPG" alt="Wisława Szymborska" style="width: 70px; height: 90px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9;">
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">Wisława Szymborska</div>
+                    <div class="nav-tab-poem">The End and the Beginning</div>
+                    <div class="nav-tab-year">1993</div>
+                </div>
+            </button>
+            <button class="nav-tab" onclick="showTab('karr-easter')">
+                <img src="images/karr-mary.JPG" alt="Mary Karr" style="width: 70px; height: 90px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9;">
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">Mary Karr</div>
+                    <div class="nav-tab-poem">Easter At Al Qaeda Bodega</div>
+                    <div class="nav-tab-year">2001</div>
+                </div>
+            </button>
+            <button class="nav-tab" onclick="showTab('haiku')">
+                <div style="width: 50px; height: 65px; background: linear-gradient(135deg, #e8ddd0 0%, #d4c5b9 100%); border-radius: 2px; border: 1px solid #d4c5b9; display: flex; align-items: center; justify-content: center; color: #8b7355; font-size: 0.65em; text-align: center; padding: 5px;">Haiku</div>
+                <div class="nav-tab-text">
+                    <div class="nav-tab-poem">Japanese Masters</div>
+                    <div class="nav-tab-year">1600s–1900s</div>
+                </div>
+            </button>
+            <button class="nav-tab" onclick="showTab('williams-barrow')">
+                <img src="images/williams-william-carlos.JPG" alt="William Carlos Williams" style="width: 70px; height: 90px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9;">
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">William Carlos Williams</div>
+                    <div class="nav-tab-poem">The Red Wheelbarrow</div>
+                    <div class="nav-tab-year">1923</div>
+                </div>
+            </button>
+            <button class="nav-tab" onclick="showTab('cohen-waltz')">
+                <img src="images/cohen-leonard.JPG" alt="Leonard Cohen" style="width: 70px; height: 90px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9;">
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">Leonard Cohen</div>
+                    <div class="nav-tab-poem">Take This Waltz</div>
+                    <div class="nav-tab-year">1986</div>
+                </div>
+            </button>
+            <button class="nav-tab" onclick="showTab('brel-vieux')">
+                <img src="images/brel-jacques.JPG" alt="Jacques Brel" style="width: 70px; height: 90px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9;">
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">Jacques Brel</div>
+                    <div class="nav-tab-poem">Les Vieux</div>
+                    <div class="nav-tab-year">1961</div>
+                </div>
+            </button>
+            
+            <button class="nav-tab" onclick="showTab('ferlinghetti-risking')">
+                <div style="width: 70px; height: 90px; background-color: #d4c5b9; border-radius: 2px; border: 1px solid #d4c5b9; display: flex; align-items: center; justify-content: center; color: #8b7355; font-size: 12px; text-align: center; padding: 5px;">Photo placeholder</div>
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">Lawrence Ferlinghetti</div>
+                    <div class="nav-tab-poem">Constantly Risking Absurdity</div>
+                    <div class="nav-tab-year">TBD</div>
+                </div>
+            </button>
+            
+            <button class="nav-tab" onclick="showTab('bales-poem')">
+                <div style="width: 70px; height: 90px; background-color: #d4c5b9; border-radius: 2px; border: 1px solid #d4c5b9; display: flex; align-items: center; justify-content: center; color: #8b7355; font-size: 12px; text-align: center; padding: 5px;">Photo placeholder</div>
+                <div class="nav-tab-text">
+                    <div class="nav-tab-author">Marcus Bales</div>
+                    <div class="nav-tab-poem">Poem Title</div>
+                    <div class="nav-tab-year">TBD</div>
+                </div>
+            </button>
+        </div>
+        
+        <div class="content">
+            <!-- LANDING PAGE -->
+            <div id="landing" class="tab-content active">
+                <div class="landing-page">
+                    <h2>Poetry for Our Time</h2>
+                    <p>This month, the Roomies Book Club explores poetry across cultures, centuries, and sensibilities. Our curator, Morgan Reed—a poet and thoughtful reader—has selected works that speak to beauty, memory, loss, and the persistence of human connection.</p>
+                    <p>From Wallace Stevens' meditations on objects and desire, to W.H. Auden's wry observations of history and suffering, to the spare wisdom of Japanese haiku master writing in Japaneses—these poems invite us to see our world anew.</p>
+                    <p>Each poet's page includes biographical context, the full poem text, a glossary of key terms and references, and links to deeper resources. Use the tabs above to explore each selection.</p>
+                    <p style="margin-top: 40px; font-style: italic; color: #8b7355;">Select a poet to begin.</p>
+                </div>
+            </div>
+            
+            <!-- WALLACE STEVENS - ANECDOTE OF THE JAR -->
+            <div id="stevens-aotj" class="tab-content">
+                <div class="poet-header">
+                    <div class="poet-photo">
+                        <img src="images/stevens-wallace.JPG" alt="Wallace Stevens">
+                    </div>
+                    <div class="poet-info">
+                        <h2>🇺🇸 Wallace Stevens</h2>
+                        <div class="poet-dates">1879–1955</div>
+                        <div class="poet-bio">
+                            American poet writing in English. Stevens is known for his lush, imaginative verse that explores the relationship between reality and imagination. He spent much of his career at The Hartford Accident and Indemnity Company while producing some of the 20th century's most innovative poetry.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-gallery">
+                    <img class="thumbnail" id="stevens-jar-thumbnail" src="images/stevens-jar.jpg" alt="Jar on a hill in Tennessee">
+                    <div class="caption">Visual reference for "Anecdote of the Jar"<br><em>Click to enlarge</em></div>
+                </div>
+                
+                <div id="stevens-jar-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="modal-close">&times;</span>
+                        <img src="images/stevens-jar.jpg" alt="Jar on a hill in Tennessee">
+                    </div>
+                </div>
+                
+                <div class="poem-section">
+                    <h3>Anecdote of the Jar</h3>
+                    <div class="poem-text">
+                        <div class="poem-line" onclick="toggleAnnotation(event)">
+                            <div class="poem-line-text">I placed a jar in Tennessee,<span class="annotation-indicator">[?]</span></div>
+                            <div class="annotation">
+                                Stevens chooses Tennessee as an emblematic American wilderness—a specific place standing for the wild, untamed natural world. But does he challenge the Romantic ideal that nature is inherently beautiful and orderly? Or is he exploring how human creativity and imagination impose meaning on wilderness? How much of nature's "order" comes from our own perception?
+                            </div>
+                        </div>
+                        
+                        <div class="poem-line" onclick="toggleAnnotation(event)">
+                            <div class="poem-line-text">And round it was, upon a hill.</div>
+                        </div>
+                        
+                        <div class="poem-line" onclick="toggleAnnotation(event)">
+                            <div class="poem-line-text">It made the slovenly wilderness<span class="annotation-indicator">[?]</span></div>
+                            <div class="annotation">
+                                An unexpected word choice: "slovenly" means messy, careless, disorganized. Why describe wilderness this way? Does Stevens suggest that untamed nature is chaotic and formless before the jar imposes order on it? Or is he exploring the tension between chaos and order without choosing sides?
+                            </div>
+                        </div>
+                        
+                        <div class="poem-line" onclick="toggleAnnotation(event)">
+                            <div class="poem-line-text">Surround that hill.</div>
+                        </div>
+                        
+                        <div class="poem-line" onclick="toggleAnnotation(event)">
+                            <div class="poem-line-text">The wilderness rose up to it,</div>
+                        </div>
+                        
+                        <div class="poem-line" onclick="toggleAnnotation(event)">
+                            <div class="poem-line-text">And sprawled around, no longer wild.</div>
+                        </div>
+                        
+                        <div class="poem-line" onclick="toggleAnnotation(event)">
+                            <div class="poem-line-text">The jar was round upon the ground</div>
+                        </div>
+                        
+                        <div class="poem-line" onclick="toggleAnnotation(event)">
+                            <div class="poem-line-text">And tall and of a port in air.<span class="annotation-indicator">[?]</span></div>
+                            <div class="annotation">
+                                One of Stevens' most enigmatic phrases. What does "port in air" mean? A refuge or shelter that exists only in imagination? Is the jar spiritually transcendent, existing beyond the material landscape? Or is Stevens deliberately leaving this mysterious to invite different interpretations?
+                            </div>
+                        </div>
+                        
+                        <div class="poem-line" onclick="toggleAnnotation(event)">
+                            <div class="poem-line-text">It took dominion everywhere.</div>
+                        </div>
+                        
+                        <div class="poem-line" onclick="toggleAnnotation(event)">
+                            <div class="poem-line-text">The jar was gray and bare.</div>
+                        </div>
+                        
+                        <div class="poem-line" onclick="toggleAnnotation(event)">
+                            <div class="poem-line-text">It did not give of bird or bush,</div>
+                        </div>
+                        
+                        <div class="poem-line" onclick="toggleAnnotation(event)">
+                            <div class="poem-line-text">Like nothing else in Tennessee.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glossary-section">
+                    <h3>Glossary</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Slovenly</div>
+                        <div class="glossary-definition">Untidy, messy, or unkempt; in disarray.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Port</div>
+                        <div class="glossary-definition">Bearing or demeanor; dignified appearance or presence.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Domination</div>
+                        <div class="glossary-definition">The act of exercising power or influence; here, the jar's ability to shape its surroundings.</div>
+                    </div>
+                </div>
+                
+                <div class="links-section">
+                    <h3>Learn More</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/Wallace_Stevens" target="_blank">Wallace Stevens — Wikipedia</a></li>
+                        <li><a href="https://www.poetryfoundation.org/poets/detail/wallace-stevens" target="_blank">Wallace Stevens — Poetry Foundation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- WALLACE STEVENS - THE EMPEROR OF ICE-CREAM -->
+            <div id="stevens-ice" class="tab-content">
+                <div class="poet-header">
+                    <div class="poet-photo">
+                        <img src="images/stevens-wallace.JPG" alt="Wallace Stevens">
+                    </div>
+                    <div class="poet-info">
+                        <h2>🇺🇸 Wallace Stevens</h2>
+                        <div class="poet-dates">1879–1955</div>
+                        <div class="poet-bio">
+                            American modernist poet and insurance executive. Stevens is known for his lush, imaginative verse that explores the relationship between reality and imagination. He spent much of his career at The Hartford Accident and Indemnity Company while producing some of the 20th century's most innovative poetry.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-gallery">
+                    <img class="thumbnail" id="stevens-ice-thumbnail" src="images/stevens-ice-cream.jpg" alt="Emperor of Ice-Cream">
+                    <div class="caption">Visual reference for "The Emperor of Ice-Cream"<br><em>Click to enlarge</em></div>
+                </div>
+                
+                <div id="stevens-ice-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="modal-close">&times;</span>
+                        <img src="images/stevens-ice-cream.jpg" alt="Emperor of Ice-Cream">
+                    </div>
+                </div>
+                
+                <div class="poem-section">
+                    <h3>The Emperor of Ice-Cream</h3>
+                    <div class="poem-text">Call the roller of big cigars,
+The muscular one, and bid him whip
+In kitchen cups concupiscent curds.
+Let the wenches dawdle in such dress
+As they are used to wear, and let the boys
+Bring flowers in last month's newspapers.
+Let be be finale of seem.
+The only emperor is the emperor of ice-cream.
+
+Take from the dresser of deal,
+Lacking the three glass knobs, that sheet
+On which she embroidered fantails once
+And spread it so as to cover her face.
+If her horny feet protrude, they come
+To show how cold she is, and dumb.
+Let the lamp affix its beam.
+The only emperor is the emperor of ice-cream.</div>
+                </div>
+                
+                <div class="glossary-section">
+                    <h3>Glossary</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Concupiscent</div>
+                        <div class="glossary-definition">Lustful; relating to desire or appetite. Here used in surprising juxtaposition with "curds."</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Wenches</div>
+                        <div class="glossary-definition">Young women or girls; often used affectionately or colloquially.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Fantails</div>
+                        <div class="glossary-definition">Decorative embroidery featuring fan-like patterns; also refers to birds with fan-shaped tail feathers.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Let be be finale of seem</div>
+                        <div class="glossary-definition">A famous line suggesting authenticity triumphs over appearance; being supersedes seeming.</div>
+                    </div>
+                </div>
+                
+                <div class="links-section">
+                    <h3>Learn More</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/Wallace_Stevens" target="_blank">Wallace Stevens — Wikipedia</a></li>
+                        <li><a href="https://www.poetryfoundation.org/articles/70138/wallacestevens-the-emperor-of-ice-cream" target="_blank">Critic's Take on The Emperor of Ice-Cream</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- W.H. AUDEN - MUSÉE DES BEAUX ARTS -->
+            <div id="auden-beaux" class="tab-content">
+                <div class="poet-header">
+                    <div class="poet-photo">
+                        <img src="images/auden-wh.JPG" alt="W.H. Auden">
+                    </div>
+                    <div class="poet-info">
+                        <h2>🇬🇧 W.H. Auden</h2>
+                        <div class="poet-dates">1907–1973</div>
+                        <div class="poet-bio">
+                            British-American poet, playright, and essayist. Auden was a master of formal verse with a keen eye for social observation and moral complexity. He moved from England to America during World War II and became a central figure in 20th-century poetry, known for his technical brilliance and humane vision.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="poem-section">
+                    <h3>Musée des Beaux Arts</h3>
+                    <div class="poem-text">About suffering they were never wrong,
+The Old Masters: how well they understood
+Its human position; how it takes place
+While someone else is eating or opening a window or just walking dully along
+How, when the aged are reverently, passionately waiting
+For the miraculous birth, there always must be
+Children who did not specially want it to happen, skating
+On a pond at the edge of the wood:
+They never forgot
+That even the dreadful martyrdom must run its course
+Anyhow in a corner, some untidy spot
+Where the dogs go on with their doggy life and the torturer's horse
+Scratches its innocent behind on a tree.
+In Brueghel's Icarus, for instance: how everything turns away
+Quite leisurely from the disaster; the ploughman may
+Have heard the splash, the forsaken cry,
+But for him it was not an important failure; the sun shone
+As it had to on the white legs disappearing into the green
+Water; and the expensive delicate ship that must have seen
+Something amazing, a boy falling out of the sky,
+Had somewhere to get to and sailed calmly on.</div>
+                </div>
+                
+                <div class="image-gallery">
+                    <img class="thumbnail" id="bruegel-thumbnail" src="images/bruegel-icarus.jpg" alt="Bruegel's Landscape with the Fall of Icarus">
+                    <div class="caption">Pieter Bruegel the Elder, "Landscape with the Fall of Icarus" (1560s)<br><em>Click to enlarge</em></div>
+                </div>
+                
+                <div id="bruegel-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="modal-close">&times;</span>
+                        <img src="images/bruegel-icarus.jpg" alt="Bruegel's Landscape with the Fall of Icarus">
+                    </div>
+                </div>
+                
+                <div class="glossary-section">
+                    <h3>Glossary</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Brueghel (or Bruegel)</div>
+                        <div class="glossary-definition">Pieter Bruegel the Elder, 16th-century Flemish painter. His work "Landscape with the Fall of Icarus" inspired this poem.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Icarus</div>
+                        <div class="glossary-definition">In Greek mythology, the son of Daedalus who flew too close to the sun on waxen wings and fell into the sea.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Musée des Beaux Arts</div>
+                        <div class="glossary-definition">French for "Museum of Fine Arts"; the poem references the collection in Brussels that houses Bruegel's painting.</div>
+                    </div>
+                </div>
+                
+                <div class="links-section">
+                    <h3>Learn More</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/W._H._Auden" target="_blank">W.H. Auden — Wikipedia</a></li>
+                        <li><a href="https://www.poetryfoundation.org/poets/detail/w-h-auden" target="_blank">W.H. Auden — Poetry Foundation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- W.H. AUDEN - THE FALL OF ROME -->
+            <div id="auden-rome" class="tab-content">
+                <div class="poet-header">
+                    <div class="poet-photo">
+                        <img src="images/auden-wh.JPG" alt="W.H. Auden">
+                    </div>
+                    <div class="poet-info">
+                        <h2>🇬🇧 W.H. Auden</h2>
+                        <div class="poet-dates">1907–1973</div>
+                        <div class="poet-bio">
+                            British-American poet, playright, and essayist. Auden was a master of formal verse with a keen eye for social observation and moral complexity. He moved from England to America during World War II and became a central figure in 20th-century poetry, known for his technical brilliance and humane vision.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-gallery">
+                    <img class="thumbnail" id="auden-rome-thumbnail" src="images/auden-rome.jpg" alt="Fall of Rome">
+                    <div class="caption">Visual reference for "The Fall of Rome"<br><em>Click to enlarge</em></div>
+                </div>
+                
+                <div id="auden-rome-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="modal-close">&times;</span>
+                        <img src="images/auden-rome.jpg" alt="Fall of Rome">
+                    </div>
+                </div>
+                
+                <div class="poem-section">
+                    <h3>The Fall of Rome</h3>
+                    <div class="poem-text">The piers are pummelled by the waves;
+In a lonely field the rain
+Lashes an abandoned train;
+Outlaws fill the mountain caves.
+Fantastic grow the evening gowns;
+Agents of the Fisc pursue
+Absconding tax-defaulters through
+The sewers of provincial towns.
+Private rites of magic send
+The temple prostitutes to sleep;
+All the literati keep
+An imaginary friend.
+Cerebrotonic Cato may
+Extol the Ancient Disciplines,
+But the muscle-bound Marines
+Mutiny for food and pay.
+Caesar's double-bed is warm
+As an unimportant clerk
+Writes I DO NOT LIKE MY WORK
+On a pink official form.
+Unendowed with wealth or pity,
+Little birds with scarlet legs,
+Sitting on their speckled eggs,
+Eye each flu-infected city.
+Altogether elsewhere, vast
+Herds of reindeer move across
+Miles and miles of golden moss,
+Silently and very fast.</div>
+                </div>
+                
+                <div class="glossary-section">
+                    <h3>Glossary</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Fisc</div>
+                        <div class="glossary-definition">The royal treasury or revenue department; represents the state's apparatus of control and taxation.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Literati</div>
+                        <div class="glossary-definition">Educated or literary people; the intellectual class.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Cerebrotonic Cato</div>
+                        <div class="glossary-definition">A reference to the historical Cato and his stoic philosophy; "cerebrotonic" suggests intellectual but detached.</div>
+                    </div>
+                </div>
+                
+                <div class="links-section">
+                    <h3>Learn More</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/W._H._Auden" target="_blank">W.H. Auden — Wikipedia</a></li>
+                        <li><a href="https://www.poetryfoundation.org/poets/detail/w-h-auden" target="_blank">W.H. Auden — Poetry Foundation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- SYLVIA PLATH - MIRROR -->
+            <div id="plath-mirror" class="tab-content">
+                <div class="poet-header">
+                    <div class="poet-photo">
+                        <img src="images/plath-sylvia.JPG" alt="Sylvia Plath">
+                    </div>
+                    <div class="poet-info">
+                        <h2>🇺🇸 Sylvia Plath</h2>
+                        <div class="poet-dates">1932–1963</div>
+                        <div class="poet-bio">
+                            American poet, novelist, and short-story writer. Plath is renowned for her intense, confessional verse that explores themes of identity, loss, and transformation. Her novel "The Bell Jar" and collections like "Ariel" have made her one of the most influential voices in modern poetry.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-gallery">
+                    <img class="thumbnail" id="plath-mirror-thumbnail" src="images/plath-mirror.jpg" alt="Mirror">
+                    <div class="caption">Visual reference for "Mirror"<br><em>Click to enlarge</em></div>
+                </div>
+                
+                <div id="plath-mirror-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="modal-close">&times;</span>
+                        <img src="images/plath-mirror.jpg" alt="Mirror">
+                    </div>
+                </div>
+                
+                <div class="poem-section">
+                    <h3>Mirror</h3>
+                    <div class="poem-text">I am silver and exact. I have no preconceptions.
+Whatever I see I swallow immediately
+Just as it is, unmisted by love or dislike.
+I am not cruel, only truthful,
+The eye of a little god, four-cornered.
+Most of the time I meditate on the opposite wall.
+It is pink, with speckles. I have looked at it so long
+I think it is part of my heart. But it flickers.
+Faces and darkness separate us over and over.
+Now I am a lake. A woman bends over me,
+Searching my reaches for what she really is.
+Then she turns to those liars, the candles or the moon.
+I see her back, and reflect it faithfully.
+She rewards me with tears and an agitation of hands.
+I am important to her. She comes and goes.
+Each morning it is her face that replaces the darkness.
+In me she has drowned a young girl, and in me an old woman
+Rises toward her day after day, like a terrible fish.</div>
+                </div>
+                
+                <div class="glossary-section">
+                    <h3>Glossary</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Silver and exact</div>
+                        <div class="glossary-definition">The mirror describes itself as precise and reflective; free from bias or interpretation.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Unmisted</div>
+                        <div class="glossary-definition">Not obscured; clear and unfiltered, without emotion.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Liars</div>
+                        <div class="glossary-definition">Candles and the moon, which the speaker suggests distort or romanticize appearance.</div>
+                    </div>
+                </div>
+                
+                <div class="links-section">
+                    <h3>Learn More</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/Sylvia_Plath" target="_blank">Sylvia Plath — Wikipedia</a></li>
+                        <li><a href="https://www.poetryfoundation.org/poets/detail/sylvia-plath" target="_blank">Sylvia Plath — Poetry Foundation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- A.E. STALLINGS - AFTER A GREEK PROVERB -->
+            <div id="stallings-proverb" class="tab-content">
+                <div class="poet-header">
+                    <div class="poet-photo">
+                        <img src="images/stallings-ae.JPG" alt="A.E. Stallings">
+                    </div>
+                    <div class="poet-info">
+                        <h2>🇬🇷 A.E. Stallings</h2>
+                        <div class="poet-dates">1968–</div>
+                        <div class="poet-bio">
+                            Contemporary American poet and translator, known for her formal verse and lyrical intelligence. Stallings has lived in Athens, Greece, and draws deeply on classical literature and philosophy. She is a master of traditional forms like the villanelle, which she employs with wit and emotional precision.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-gallery">
+                    <img class="thumbnail" id="stallings-proverb-thumbnail" src="images/stallings-proverb.jpg" alt="After a Greek Proverb">
+                    <div class="caption">Visual reference for "After a Greek Proverb"<br><em>Click to enlarge</em></div>
+                </div>
+                
+                <div id="stallings-proverb-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="modal-close">&times;</span>
+                        <img src="images/stallings-proverb.jpg" alt="After a Greek Proverb">
+                    </div>
+                </div>
+                
+                <div class="poem-section">
+                    <h3>After a Greek Proverb</h3>
+                    <div class="poem-text">Ουδέν μονιμότερον του προσωρινού
+
+We're here for the time being, I answer to the query—
+Just for a couple of years, we said, a dozen years back.
+Nothing is more permanent than the temporary.
+We dine sitting on folding chairs—they were cheap but cheery.
+We've taped the broken window pane. tv's still out of whack.
+We're here for the time being, I answer to the query.
+When we crossed the water, we only brought what we could carry,
+But there are always boxes that you never do unpack.
+Nothing is more permanent than the temporary.
+Sometimes when I'm feeling weepy, you propose a theory:
+Nostalgia and tear gas have the same acrid smack.
+We're here for the time being, I answer to the query—
+We stash bones in the closet when we don't have time to bury,
+Stuff receipts in envelopes, file papers in a stack.
+Nothing is more permanent than the temporary.
+Twelve years now and we're still eating off the ordinary:
+We left our wedding china behind, afraid that it might crack.
+We're here for the time being, we answer to the query,
+But nothing is more permanent than the temporary.</div>
+                </div>
+                
+                <div class="glossary-section">
+                    <h3>Glossary</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Greek Proverb (subtitle)</div>
+                        <div class="glossary-definition">The poem's epigraph translates: "Nothing is more permanent than the temporary"—a paradox that anchors the whole work.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Villanelle</div>
+                        <div class="glossary-definition">The poem's form; a 19-line structure with two repeating refrains, giving obsessive musicality to the theme of impermanence.</div>
+                    </div>
+                </div>
+                
+                <div class="links-section">
+                    <h3>Learn More</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/A._E._Stallings" target="_blank">A.E. Stallings — Wikipedia</a></li>
+                        <li><a href="https://www.poetryfoundation.org/poets/detail/a-e-stallings" target="_blank">A.E. Stallings — Poetry Foundation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- WISŁAWA SZYMBORSKA - THE END AND THE BEGINNING -->
+            <div id="szymborska-end" class="tab-content">
+                <div class="poet-header">
+                    <div class="poet-photo">
+                        <img src="images/szymborska-wislawa.JPG" alt="Wisława Szymborska">
+                    </div>
+                    <div class="poet-info">
+                        <h2>🇵🇱 Wisława Szymborska</h2>
+                        <div class="poet-dates">1923–2012</div>
+                        <div class="poet-bio">
+                            Polish poet and essayist writing in Polish, translator. Winner of the Nobel Prize in Literature in 1996. Szymborska's poetry combines philosophical depth with accessible, often ironic observation. Her work addresses war, loss, and the beauty found in ordinary moments, marked by intelligence, compassion, and wit.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-gallery">
+                    <img class="thumbnail" id="szymborska-end-thumbnail" src="images/szymborska-end.jpg" alt="The End and the Beginning">
+                    <div class="caption">Visual reference for "The End and the Beginning"<br><em>Click to enlarge</em></div>
+                </div>
+                
+                <div id="szymborska-end-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="modal-close">&times;</span>
+                        <img src="images/szymborska-end.jpg" alt="The End and the Beginning">
+                    </div>
+                </div>
+                
+                <div class="poem-section">
+                    <h3>The End and the Beginning</h3>
+                    <p style="font-style: italic; color: #8b7355; margin-bottom: 20px;">Translated by Joanna Trzeciak</p>
+                    <div class="poem-text">After every war
+someone has to clean up.
+Things won't
+straighten themselves up, after all.
+Someone has to push the rubble
+to the side of the road,
+so the corpse-filled wagons
+can pass.
+Someone has to get mired
+in scum and ashes,
+sofa springs,
+splintered glass,
+and bloody rags.
+Someone has to drag in a girder
+to prop up a wall.
+Someone has to glaze a window,
+rehang a door.
+Photogenic it's not,
+and takes years.
+All the cameras have left
+for another war.
+We'll need the bridges back,
+and new railway stations.
+Sleeves will go ragged
+from rolling them up.
+Someone, broom in hand,
+still recalls the way it was.
+Someone else listens
+and nods with unsevered head.
+But already there are those nearby
+starting to mill about
+who will find it dull.
+From out of the bushes
+sometimes someone still unearths
+rusted-out arguments
+and carries them to the garbage pile.
+Those who knew
+what was going on here
+must make way for
+those who know little.
+And less than little.
+And finally as little as nothing.
+In the grass that has overgrown
+causes and effects,
+someone must be stretched out
+blade of grass in his mouth
+gazing at the clouds.</div>
+                </div>
+                
+                <div class="glossary-section">
+                    <h3>Glossary</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Photogenic</div>
+                        <div class="glossary-definition">Capable of being photographed; striking in appearance. Here used ironically—the real work of recovery is unglamorous.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Rusted-out arguments</div>
+                        <div class="glossary-definition">Outdated grievances or justifications for war that resurface but should be discarded.</div>
+                    </div>
+                </div>
+                
+                <div class="links-section">
+                    <h3>Learn More</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/Wis%C5%82awa_Szymborska" target="_blank">Wisława Szymborska — Wikipedia</a></li>
+                        <li><a href="https://www.poetryfoundation.org/poets/detail/wislawa-szymborska" target="_blank">Wisława Szymborska — Poetry Foundation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- MARY KARR - EASTER AT AL QAEDA BODEGA -->
+            <div id="karr-easter" class="tab-content">
+                <div class="poet-header">
+                    <div class="poet-photo">
+                        <img src="images/karr-mary.JPG" alt="Mary Karr">
+                    </div>
+                    <div class="poet-info">
+                        <h2>🇺🇸 Mary Karr</h2>
+                        <div class="poet-dates">1955–</div>
+                        <div class="poet-bio">
+                            American poet and memoirist known for her confessional, intimate voice and sharp wit. Karr's work addresses spirituality, addiction, recovery, and family with unflinching honesty. She has won major awards and is celebrated for her ability to blend the personal with the political and philosophical.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-gallery">
+                    <img class="thumbnail" id="karr-easter-thumbnail" src="images/karr-easter.jpg" alt="Easter at Al Qaeda Bodega">
+                    <div class="caption">Visual reference for "Easter at Al Qaeda Bodega"<br><em>Click to enlarge</em></div>
+                </div>
+                
+                <div id="karr-easter-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="modal-close">&times;</span>
+                        <img src="images/karr-easter.jpg" alt="Easter at Al Qaeda Bodega">
+                    </div>
+                </div>
+                
+                <div class="poem-section">
+                    <h3>Easter At Al Qaeda Bodega</h3>
+                    <div class="poem-text">At the gold specked counter, my pal in white apron —
+index finger tapping his Arabic paper,
+where the body count dwarfs the one in my Times — announces,
+You're killing my people.
+But in Hell's Kitchen, even the Antichrist
+ought to have coffee —
+one cream and two sugars. Blessings
+upon you, he says, and means it.
+I kill an ant
+and realize my three children
+have been watching.</div>
+                </div>
+                
+                <div class="glossary-section">
+                    <h3>Glossary</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Hell's Kitchen</div>
+                        <div class="glossary-definition">A neighborhood in Midtown Manhattan, New York City; historically working-class and immigrant community.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Al Qaeda Bodega</div>
+                        <div class="glossary-definition">The title's collision of Islamic extremism and an ordinary corner store suggests the poem's ironic examination of prejudice and human connection.</div>
+                    </div>
+                </div>
+                
+                <div class="links-section">
+                    <h3>Learn More</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/Mary_Karr" target="_blank">Mary Karr — Wikipedia</a></li>
+                        <li><a href="https://www.poetryfoundation.org/poets/detail/mary-karr" target="_blank">Mary Karr — Poetry Foundation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- HAIKU MASTERS -->
+            <div id="haiku" class="tab-content">
+                <h2 style="text-align: center; color: #3d2817; margin-bottom: 50px; font-size: 2.2em; font-weight: normal;">Three Japanese Haiku Masters</h2>
+                
+                <!-- KATO SHUSON -->
+                <div style="margin-bottom: 60px; padding: 30px; background: #faf8f3; border-left: 4px solid #8b7355;">
+                    <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 20px;">
+                        <img src="images/shuson-kato.JPG" alt="Kato Shuson" style="width: 100px; height: 130px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9; flex-shrink: 0;">
+                        <div style="flex: 1;">
+                            <h3 style="font-size: 1.8em; color: #3d2817; margin-bottom: 15px; font-weight: normal;">🇯🇵 Kato Shuson</h3>
+                            <div class="poet-dates" style="border: none; padding: 0; margin-bottom: 15px;">1905–1993</div>
+                        </div>
+                    </div>
+                    <div class="poem-section" style="background: white; border: 1px solid #d4c5b9; margin: 20px 0;">
+                        <div class="poem-text">Goes out,
+comes back —
+the love life of a cat.</div>
+                    </div>
+                    
+                    <div class="image-gallery">
+                        <img class="thumbnail" id="shuson-ant-thumbnail" src="images/shuson-ant.jpg" alt="I kill an ant">
+                        <div class="caption">Visual reference for Shuson's haiku<br><em>Click to enlarge</em></div>
+                    </div>
+                    
+                    <div id="shuson-ant-modal" class="modal">
+                        <div class="modal-content">
+                            <span class="modal-close">&times;</span>
+                            <img src="images/shuson-ant.jpg" alt="I kill an ant">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- KOBAYASHI ISSA -->
+                <div style="margin-bottom: 60px; padding: 30px; background: #faf8f3; border-left: 4px solid #8b7355;">
+                    <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 20px;">
+                        <img src="images/issa-kobayashi.JPG" alt="Kobayashi Issa" style="width: 100px; height: 130px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9; flex-shrink: 0;">
+                        <div style="flex: 1;">
+                            <h3 style="font-size: 1.8em; color: #3d2817; margin-bottom: 15px; font-weight: normal;">🇯🇵 Kobayashi Issa</h3>
+                            <div class="poet-dates" style="border: none; padding: 0; margin-bottom: 15px;">1763–1827</div>
+                        </div>
+                    </div>
+                    <div class="poem-section" style="background: white; border: 1px solid #d4c5b9; margin: 20px 0;">
+                        <div class="poem-text">The world of dew
+is a world of dew
+and yet, and yet —</div>
+                    </div>
+                    
+                    <div class="image-gallery">
+                        <img class="thumbnail" id="issa-dew-thumbnail" src="images/issa-dew.jpg" alt="The world of dew">
+                        <div class="caption">Visual reference for Issa's haiku<br><em>Click to enlarge</em></div>
+                    </div>
+                    
+                    <div id="issa-dew-modal" class="modal">
+                        <div class="modal-content">
+                            <span class="modal-close">&times;</span>
+                            <img src="images/issa-dew.jpg" alt="The world of dew">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- MIZUTA MASAHIDE -->
+                <div style="padding: 30px; background: #faf8f3; border-left: 4px solid #8b7355;">
+                    <div style="display: flex; gap: 20px; align-items: flex-start; margin-bottom: 20px;">
+                        <img src="images/masahide-mizuta.JPG" alt="Mizuta Masahide" style="width: 100px; height: 130px; object-fit: cover; border-radius: 2px; border: 1px solid #d4c5b9; flex-shrink: 0;">
+                        <div style="flex: 1;">
+                            <h3 style="font-size: 1.8em; color: #3d2817; margin-bottom: 15px; font-weight: normal;">🇯🇵 Mizuta Masahide</h3>
+                            <div class="poet-dates" style="border: none; padding: 0; margin-bottom: 15px;">1657–1723</div>
+                        </div>
+                    </div>
+                    <div class="poem-section" style="background: white; border: 1px solid #d4c5b9; margin: 20px 0;">
+                        <div class="poem-text">Barn's burnt down —
+now I can see the moon.</div>
+                    </div>
+                </div>
+                
+                <div class="links-section" style="margin-top: 50px;">
+                    <h3>Learn More</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/Kato_Shuson" target="_blank">Kato Shuson — Wikipedia</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Kobayashi_Issa" target="_blank">Kobayashi Issa — Wikipedia</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Mizuta_Masahide" target="_blank">Mizuta Masahide — Wikipedia</a></li>
+                        <li><a href="https://www.poetryfoundation.org/learn/glossary-term/haiku" target="_blank">Understanding Haiku — Poetry Foundation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- WILLIAM CARLOS WILLIAMS - THE RED WHEELBARROW -->
+            <div id="williams-barrow" class="tab-content">
+                <div class="poet-header">
+                    <div class="poet-photo">
+                        <img src="images/williams-william-carlos.JPG" alt="William Carlos Williams">
+                    </div>
+                    <div class="poet-info">
+                        <h2>🇺🇸 William Carlos Williams</h2>
+                        <div class="poet-dates">1883–1963</div>
+                        <div class="poet-bio">
+                            American modernist poet and pediatrician. Williams insisted on the poetic value of everyday American speech and objects, famously declaring "so much depends upon a red wheelbarrow." His work helped establish the imagist movement and his influence on American poetry remains profound.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-gallery">
+                    <img class="thumbnail" id="williams-wheelbarrow-thumbnail" src="images/williams-wheelbarrow.jpg" alt="The Red Wheelbarrow">
+                    <div class="caption">Visual reference for "The Red Wheelbarrow"<br><em>Click to enlarge</em></div>
+                </div>
+                
+                <div id="williams-wheelbarrow-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="modal-close">&times;</span>
+                        <img src="images/williams-wheelbarrow.jpg" alt="The Red Wheelbarrow">
+                    </div>
+                </div>
+                
+                <div class="poem-section">
+                    <h3>The Red Wheelbarrow</h3>
+                    <div class="poem-text">so much depends
+upon
+a red wheel
+barrow
+glazed with rain
+water
+beside the white
+chickens</div>
+                </div>
+                
+                <div class="glossary-section">
+                    <h3>Glossary</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Wheelbarrow</div>
+                        <div class="glossary-definition">A simple tool for carrying loads; at the poem's center is an assertion that humble, ordinary objects contain poetic significance.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Imagism</div>
+                        <div class="glossary-definition">A modernist literary movement emphasizing precise, clear imagery over abstract sentiment—fundamental to Williams' poetics.</div>
+                    </div>
+                </div>
+                
+                <div class="links-section">
+                    <h3>Learn More</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/William_Carlos_Williams" target="_blank">William Carlos Williams — Wikipedia</a></li>
+                        <li><a href="https://www.poetryfoundation.org/poets/detail/william-carlos-williams" target="_blank">William Carlos Williams — Poetry Foundation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- LEONARD COHEN - TAKE THIS WALTZ -->
+            <div id="cohen-waltz" class="tab-content">
+                <div class="poet-header">
+                    <div class="poet-photo">
+                        <img src="images/cohen-leonard.JPG" alt="Leonard Cohen">
+                    </div>
+                    <div class="poet-info">
+                        <h2>🇨🇦 Leonard Cohen</h2>
+                        <div class="poet-dates">1934–2016</div>
+                        <div class="poet-bio">
+                            Canadian poet, songwriter, and musician writing in English. Cohen blended literary sophistication with popular song, exploring themes of love, loss, spirituality, and redemption. His work is marked by sensuality, philosophical depth, and a haunting musicality that bridges high and low culture.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-gallery">
+                    <img class="thumbnail" id="cohen-waltz-thumbnail" src="images/cohen-waltz.jpg" alt="Take This Waltz">
+                    <div class="caption">Visual reference for "Take This Waltz"<br><em>Click to enlarge</em></div>
+                </div>
+                
+                <div id="cohen-waltz-modal" class="modal">
+                    <div class="modal-content">
+                        <span class="modal-close">&times;</span>
+                        <img src="images/cohen-waltz.jpg" alt="Take This Waltz">
+                    </div>
+                </div>
+                
+                <div class="poem-section">
+                    <h3>Take This Waltz</h3>
+                    <p style="font-style: italic; color: #8b7355; margin-bottom: 20px;">Loosely translated from Federico Garcia Lorca</p>
+                    <div class="poem-text">Now in Vienna there's ten pretty women
+There's a shoulder where Death comes to cry
+There's a lobby with nine hundred windows
+There's a tree where the doves go to die
+There's a piece that was torn from the morning
+And it hangs in the Gallery of Frost
+Ay, Ay, Ay, Ay
+Take this waltz, take this waltz
+Take this waltz with the clamp on its jaws
+Oh I want you, I want you, I want you
+On a chair with a dead magazine
+In the cave at the tip of the lily
+In some hallways where love's never been
+On a bed where the moon has been sweating
+In a cry filled with footsteps and sand
+Ay, Ay, Ay, Ay
+Take this waltz, take this waltz
+Take its broken waist in your hand
+This waltz, this waltz, this waltz, this waltz
+With its very own breath of brandy and Death
+Dragging its tail in the sea
+There's a concert hall in Vienna
+Where your mouth had a thousand reviews
+There's a bar where the boys have stopped talking
+They've been sentenced to death by the blues
+Ah, but who is it climbs to your picture
+With a garland of freshly cut tears?
+Ay, Ay, Ay, Ay
+Take this waltz, take this waltz
+Take this waltz it's been dying for years
+There's an attic where children are playing
+Where I've got to lie down with you soon
+In a dream of Hungarian lanterns
+In the mist of some sweet afternoon
+And I'll see what you've chained to your sorrow
+All your sheep and your lilies of snow
+Ay, Ay, Ay, Ay
+Take this waltz, take this waltz
+With its "I'll never forget you, you know!"
+This waltz, this waltz, this waltz, this waltz ...
+And I'll dance with you in Vienna
+I'll be wearing a river's disguise
+The hyacinth wild on my shoulder,
+My mouth on the dew of your thighs
+And I'll bury my soul in a scrapbook,
+With the photographs there, and the moss
+And I'll yield to the flood of your beauty
+My cheap violin and my cross
+And you'll carry me down on your dancing
+To the pools that you lift on your wrist
+Oh my love, Oh my love
+Take this waltz, take this waltz
+It's yours now. It's all that there is.</div>
+                </div>
+                
+                <div class="glossary-section">
+                    <h3>Glossary</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Vienna</div>
+                        <div class="glossary-definition">Austria's capital; a setting laden with historical romance, cultural sophistication, and melancholy.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Waltz</div>
+                        <div class="glossary-definition">A form of partner dance in triple time; here, a metaphor for romantic surrender and the dance of desire.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Federico Garcia Lorca</div>
+                        <div class="glossary-definition">Spanish poet and playwright (1898–1936); Cohen's poem draws on Lorca's surrealist imagery and themes of desire and death.</div>
+                    </div>
+                </div>
+                
+                <div class="links-section">
+                    <h3>Learn More</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/Leonard_Cohen" target="_blank">Leonard Cohen — Wikipedia</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Take_This_Waltz" target="_blank">Take This Waltz — Song Information</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- JACQUES BREL - LES VIEUX -->
+            <div id="brel-vieux" class="tab-content">
+                <div class="poet-header">
+                    <div class="poet-photo">
+                        <img src="images/brel-jacques.JPG" alt="Jacques Brel">
+                    </div>
+                    <div class="poet-info">
+                        <h2>🇧🇪 Jacques Brel</h2>
+                        <div class="poet-dates">1929–1978</div>
+                        <div class="poet-bio">
+                            Belgian singer-songwriter writing in French and actor. Brel's deeply poetic chansons explore love, loss, mortality, and the human condition with raw emotion and theatrical intensity. His work, sung in French, has influenced generations of musicians and remains a cornerstone of Belgian cultural heritage.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="image-placeholder">Visual reference placeholder: Aging, memory, the passage of time</div>
+                
+                <div class="poem-section">
+                    <h3>Les Vieux (The Old)</h3>
+                    <p style="font-style: italic; color: #8b7355; margin-bottom: 20px;">Original text in French</p>
+                    <div class="poem-text">Les vieux ne parlent plus
+Ou alors seulement
+Parfois du bout des yeux,
+Même riches ils sont pauvres,
+Ils n'ont plus d'illusions,
+Et n'ont qu'un coeur pour deux.
+Chez eux ça sent le thym,
+Le propre, la lavande,
+Et le verbe d'antan,
+Que l'on vive à Paris,
+On vit tous en province
+Quand on vit trop longtemps.
+Est-ce d'avoir trop ri
+Que leur voix se lézardeQuand ils parlent d'hier?
+Et d'avoir trop pleuré
+Que des larmes encore
+Leur perlent les paupières?
+Et s'ils tremblent un peu
+Est-ce de voir vieillir
+La pendule d'argent
+Qui ronronne au salon,
+Qui dit oui, qui dit non,
+Qui dit: "Je vous attends".
+Les vieux ne rêvent plus,
+Leurs livres s'ensommeillent,
+Leurs pianos sont fermés,
+Le petit chat est mort.
+Le muscat du dimanche
+Ne les fait plus chanter,
+Les vieux ne bougent plus,
+Leurs gestes ont trop de rides,
+Leur monde est trop petit,
+Du lit à la fenêtre,
+Puis du lit au fauteuil,
+Et puis du lit au lit,
+Et s'ils sortent encore
+Bras dessus, bras dessous,
+Tout habillés de raide,
+C'est pour suivre au soleil
+L'enterrement d'un plus vieux,
+L'enterrement d'une plus laide,
+Et le temps d'un sanglot
+Oublier toute une heure
+La pendule d'argent
+Qui ronronne au salon,
+Qui dit oui, qui dit non,
+Et puis qui les attend.
+Les vieux ne meurent pas,
+Ils s'endorment un jour
+Et dorment trop longtemps,
+Ils se tiennent la main,
+Ils ont peur de se perdre,
+Et se perdent pourtant
+Et l'autre reste là,Le meilleur ou le pire,
+Le doux ou le sévère,
+Cela n'importe pas,
+Celui des deux qui reste
+Se retrouve en enfer.
+Vous le verrez peut-être,
+Vous le verrez parfois
+En pluie et en chagrin
+Traverser le présent.
+En s'excusant déjà
+De n'être pas plus loin.
+Et fuir devant vous
+Une dernière fois
+La pendule d'argent
+Qui ronronne au salon,
+Qui dit oui, qui dit non,
+Qui leur dit: "Je t'attends",
+Qui ronronne au salon,
+Qui dit oui, qui dit non,
+Et puis qui nous attend</div>
+                </div>
+                
+                <div class="glossary-section">
+                    <h3>Glossary</h3>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Les vieux</div>
+                        <div class="glossary-definition">French for "the old" or "the old people"; the poem's tender, unflinching meditation on aging and mortality.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Pendule d'argent</div>
+                        <div class="glossary-definition">The silver clock; a recurring image representing time's passage and the waiting that defines old age.</div>
+                    </div>
+                    <div class="glossary-item">
+                        <div class="glossary-word">Thym, lavande</div>
+                        <div class="glossary-definition">Thyme and lavender; fragrant herbs suggesting both comfort and the mustiness of old homes.</div>
+                    </div>
+                </div>
+                
+                <div class="links-section">
+                    <h3>Learn More</h3>
+                    <ul>
+                        <li><a href="https://en.wikipedia.org/wiki/Jacques_Brel" target="_blank">Jacques Brel — Wikipedia</a></li>
+                        <li><a href="https://en.wikipedia.org/wiki/Les_Vieux" target="_blank">Les Vieux — Song Information</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- LAWRENCE FERLINGHETTI -->
+        <div id="ferlinghetti-risking" class="tab-content">
+            <div class="poet-header">
+                <div class="poet-photo">
+                    <div style="width: 200px; height: 280px; background-color: #d4c5b9; border-radius: 4px; border: 2px dashed #8b7355; display: flex; align-items: center; justify-content: center; color: #8b7355; font-size: 14px; text-align: center; padding: 20px;">Photo placeholder: Upload Ferlinghetti image</div>
+                </div>
+                <div class="poet-info">
+                    <div class="poet-name">Lawrence Ferlinghetti</div>
+                    <div class="poet-dates">1919–2021</div>
+                    <div class="poet-bio">
+                        American poet, publisher, and painter, writing in English. Co-founder of City Lights Bookstore in San Francisco. Ferlinghetti is known for his accessible, socially conscious poetry and his role in the Beat Generation movement.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-gallery">
+                <div style="width: 100%; height: 200px; background-color: #d4c5b9; border-radius: 4px; border: 2px dashed #8b7355; display: flex; align-items: center; justify-content: center; color: #8b7355; font-size: 13px; text-align: center;">Photo placeholder: Upload poem image</div>
+                <div class="caption">Visual reference for poem<br><em>Click to enlarge (once image is added)</em></div>
+            </div>
+            
+            <div class="poem-section">
+                <h3>Constantly Risking Absurdity</h3>
+                <div class="poem-text">
+                    [Poem text to be added]
+                </div>
+            </div>
+            
+            <div class="glossary-section">
+                <h3>Glossary</h3>
+                <div class="glossary-item">
+                    <div class="glossary-word">[Word]</div>
+                    <div class="glossary-definition">[Definition to be added]</div>
+                </div>
+            </div>
+            
+            <div class="links-section">
+                <h3>Learn More</h3>
+                <ul>
+                    <li><a href="https://en.wikipedia.org/wiki/Lawrence_Ferlinghetti" target="_blank">Lawrence Ferlinghetti — Wikipedia</a></li>
+                    <li><a href="https://www.poetryfoundation.org/poets/lawrence-ferlinghetti" target="_blank">Lawrence Ferlinghetti — Poetry Foundation</a></li>
+                    <li><a href="https://citylights.com/" target="_blank">City Lights Bookstore</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- MARCUS BALES -->
+        <div id="bales-poem" class="tab-content">
+            <div class="poet-header">
+                <div class="poet-photo">
+                    <div style="width: 200px; height: 280px; background-color: #d4c5b9; border-radius: 4px; border: 2px dashed #8b7355; display: flex; align-items: center; justify-content: center; color: #8b7355; font-size: 14px; text-align: center; padding: 20px;">Photo placeholder: Upload Bales image</div>
+                </div>
+                <div class="poet-info">
+                    <div class="poet-name">Marcus Bales</div>
+                    <div class="poet-dates">[Birth year–Death year]</div>
+                    <div class="poet-bio">
+                        [Bio to be added]
+                    </div>
+                </div>
+            </div>
+            
+            <div class="image-gallery">
+                <div style="width: 100%; height: 200px; background-color: #d4c5b9; border-radius: 4px; border: 2px dashed #8b7355; display: flex; align-items: center; justify-content: center; color: #8b7355; font-size: 13px; text-align: center;">Photo placeholder: Upload poem image</div>
+                <div class="caption">Visual reference for poem<br><em>Click to enlarge (once image is added)</em></div>
+            </div>
+            
+            <div class="poem-section">
+                <h3>Poem Title</h3>
+                <div class="poem-text">
+                    [Poem text to be added]
+                </div>
+            </div>
+            
+            <div class="glossary-section">
+                <h3>Glossary</h3>
+                <div class="glossary-item">
+                    <div class="glossary-word">[Word]</div>
+                    <div class="glossary-definition">[Definition to be added]</div>
+                </div>
+            </div>
+            
+            <div class="links-section">
+                <h3>Learn More</h3>
+                <ul>
+                    <li><a href="https://en.wikipedia.org/wiki/Marcus_Bales" target="_blank">Marcus Bales — Wikipedia</a></li>
+                    <li><a href="https://www.poetryfoundation.org" target="_blank">Poetry Foundation</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function toggleAnnotation(event) {
+            // Find the annotation element within this poem-line
+            const poemLine = event.currentTarget;
+            const annotation = poemLine.querySelector('.annotation');
+            
+            if (annotation) {
+                annotation.classList.toggle('active');
+                // Stop propagation so clicking nested elements doesn't double-trigger
+                event.stopPropagation();
+            }
+        }
+        
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-tab');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+            
+            // Highlight selected button
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Generic Lightbox functionality for all image galleries
+        function initLightbox() {
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            const closeButtons = document.querySelectorAll('.modal-close');
+            const modals = document.querySelectorAll('.modal');
+            
+            // Click thumbnail to open modal
+            thumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const modalId = thumbnail.id.replace('-thumbnail', '-modal');
+                    const modal = document.getElementById(modalId);
+                    if (modal) {
+                        modal.classList.add('active');
+                    }
+                });
+            });
+            
+            // Close button functionality
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const modal = button.closest('.modal');
+                    if (modal) {
+                        modal.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Click outside modal to close
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.classList.remove('active');
+                    }
+                });
+            });
+        }
+        
+        // Initialize when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initLightbox);
+        } else {
+            initLightbox();
+        }
+    </script>
+</body>
+</html>
